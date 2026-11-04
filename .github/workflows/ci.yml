@@ -14,12 +14,23 @@ permissions:
 jobs:
   testes:
     name: Testes (Python ${{ matrix.python-version }})
-    runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.11", "3.12", "3.13"]
+        include:
+          # O Python 3.9 saiu do Ubuntu 26.04, que e a imagem do ubuntu-latest.
+          # A 24.04 ainda tem as quatro versoes, entao e ela que cobre o 3.9.
+          - python-version: "3.9"
+            os: ubuntu-24.04
+          - python-version: "3.11"
+            os: ubuntu-latest
+          - python-version: "3.12"
+            os: ubuntu-latest
+          - python-version: "3.13"
+            os: ubuntu-latest
+
+    runs-on: ${{ matrix.os }}
 
     steps:
       - uses: actions/checkout@v4
