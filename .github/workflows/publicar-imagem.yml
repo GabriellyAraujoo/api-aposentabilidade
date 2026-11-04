@@ -1,0 +1,54 @@
+name: Publicar imagem
+
+# A imagem so e construida quando ha uma tag de versao. E a parte de CD do
+# projeto: o codigo que passou nos testes vira uma imagem Docker no GitHub
+# Container Registry.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  imagem:
+    name: Constroi e publica a imagem
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configura o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Instala as dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Configura o Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Loga no Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Constroi e publica
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+          labels: |
+            org.opencontainers.image.title=API de Aposentabilidade
+            org.opencontainers.image.description=API REST para elegibilidade a aposentadoria
