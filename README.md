@@ -21,6 +21,9 @@ O "mais de" é estrito: quem tem exatamente 60 anos e exatamente 10 anos de
 serviço ainda não cumpre a regra. Quando não cumpre, a resposta traz **os
 motivos**, um por critério que falhou, em vez de um "não" seco.
 
+## Documentação da API
+
+Com o back-end rodando, a documentação interativa gerada pelo Swagger fica em `http://localhost:8080/swagger-ui.html`. Por ela dá para ver todos os endpoints e testar cada um direto no navegador.
 ## Como rodar
 
 ```bash
@@ -98,6 +101,7 @@ sem servidor, sem banco e sem arquivo. `servico.py` carrega os dados e aplica
 a regra. `rotas.py` cuida só do formato HTTP.
 
 ## Testes
+| Documentação da API | Swagger (springdoc-openapi) |
 
 44 testes, com `pytest`, cobrindo as três camadas:
 
